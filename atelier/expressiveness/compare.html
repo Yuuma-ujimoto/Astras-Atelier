@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>画材六景 | 比較</title>
+<link rel="stylesheet" href="./compare.css">
+</head>
+<body>
+<header><a href="../index.html">作品棚</a><h1>画材六景</h1><a href="../studio.html">画材スタジオ</a></header>
+<main>
+<div class="card">
+  <label>習作<select id="examples"></select></label>
+  <label><input id="gray" type="checkbox"> グレー</label>
+  <label><input id="flip" type="checkbox"> 左右反転</label>
+  <output id="status"></output> · <a id="pairImage">比較PNG</a> · <a href="./review/contact-sheet.png">六景を一枚で見る</a>
+  <h2 id="title"></h2><p id="note"></p>
+</div>
+<div class="canvases">
+  <figure><figcaption>v3 · 一定径を基準にした描画</figcaption><canvas id="before"></canvas><a id="beforeData">v3の筆跡JSON</a></figure>
+  <figure><figcaption>v4 · 筆圧と濃さを分けた画材</figcaption><canvas id="after"></canvas><a id="afterData">v4の筆跡JSON</a></figure>
+</div>
+<p class="foot">各組は同じ構図・軸線で比較。v3側は既存の硬筆、半透明筆と、負荷上限内のソフト筆だけを使用。画像生成や既存画像は使っていません。</p>
+</main>
+<script src="../engine.js"></script>
+<script src="./brush.js"></script>
+<script src="./examples.generated.js"></script>
+<script src="./compare.js"></script>
+</body></html>

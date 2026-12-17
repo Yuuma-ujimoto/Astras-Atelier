@@ -1,0 +1,76 @@
+layer('rail','砕石・枕木・鋼の接地');
+const tieZ=Array.from({length:55},(_,i)=>1.33+i*.63);
+const railNear=2.03;
+function trackWet(x,y,z,dx,c=0){
+ return [x+dx,y,z+c];
+}
+// Two recessed ballast runs. Light remains unbroken down the centre, so the foreground does not compete with the tram.
+for(const [x,seed] of [[-.93,0],[.93,1]]){
+ const edgeColor=seed?'84908a':'918c7d';
+ lp(edgeColor,64,[[x,.005,2.12,.89,.41],[x+.014,.005,2.43,.99,.53],[x-.028,.005,3.04,.79,.37],[x,.005,4.15,.47,.25],[x,.005,6.8,.15,.10]],{medium:'watercolor',mix:.18,opacity:.68,clip:true,stamp:64});
+ lp(seed?'b0a490':'ab9e86',26,[[x-.20,.003,2.12,.85,.52],[x-.23,.003,2.52,.94,.59],[x-.19,.003,3.4,.57,.42],[x-.22,.003,5.5,.30,.24]],{medium:'dry',shape:'oval',follow:true,aspect:.64,opacity:.66,clip:true});
+}
+// Art-directed pockets of ballast in the bed and against the ends. Every high stone has a contact side and a single sunward facet.
+const group=[
+ [-1.24,2.20,.18,.09,11],[-1.13,2.43,.22,.14,14],[-1.25,2.72,.16,.13,11],[-1.17,3.10,.21,.20,15],[-1.20,3.65,.17,.20,12],
+ [1.23,2.20,.18,.09,12],[1.16,2.42,.23,.12,15],[1.18,2.74,.17,.15,13],[1.18,3.11,.23,.20,13],[1.19,3.72,.18,.18,10],
+ [-.49,2.23,.27,.06,10],[-.38,2.58,.21,.09,12],[-.16,2.67,.34,.10,11],[.33,2.87,.27,.12,13],[.49,2.28,.29,.07,9],[.47,3.10,.23,.15,15],[.0,3.44,.35,.18,14],[-.47,3.97,.21,.15,11],
+ [-1.10,4.5,.20,.20,9],[1.14,4.43,.29,.21,10],[.45,4.79,.26,.23,8],[-.55,5.13,.27,.26,8]
+];
+const fract=t=>t-Math.floor(t);
+const facets=['77796e','8a8376','999084','878a80','aa9d8b','9c978a','777c79'];
+for(const [g,[cx,cz,rx,rz,N]] of group.entries()){
+ for(let k=0;k<N;k++){
+  const q=k+g*13, theta=q*2.399963, radius=Math.sqrt((k+.2)/N);
+  const x=cx+rx*radius*Math.cos(theta)*(.78+fract(q*.7182)*.22),z=cz+rz*radius*Math.sin(theta);
+  const base=.021+(1-radius)*.026+fract(q*.3742)*.013;
+  const [X0,Y0]=P([x,-.007,z]),r=754*base/z;
+  if(Y0<630||Y0>d.height-2 || X0<45 || X0>d.width-45)continue;
+  const sl=fract(q*.681)*.75-.28;
+  const col=facets[(g*3+k)%facets.length],top=tintHex(col,'e0cba5',.48),dark=tintHex(col,'565951',.43);
+  s(dark,r*.65,[[X0-r*.65,Y0+r*.22,.58],[X0-r*.17,Y0+r*.25,.94],[X0+r*.44,Y0+r*.11,.55]],{stamp:8,smooth:0,opacity:.83,taperIn:.3,taperOut:1.2});
+  s(col,r*.76,[[X0-r*.56,Y0+r*sl,.56],[X0-r*.17,Y0-r*.27,1],[X0+r*.36,Y0-r*.17,.87],[X0+r*.66,Y0+r*.14,.41]],{stamp:8,smooth:0,shape:'chisel',aspect:.49,angle:16+g*23%78,opacity:.92});
+  if((g+k)%4!==0)s(top,r*.28,[[X0-r*.25,Y0-r*.26,.52],[X0+r*.12,Y0-r*.43,.88],[X0+r*.46,Y0-r*.22,.49]],{stamp:7,smooth:0,opacity:.9,taperIn:.35,taperOut:.6});
+ }
+}
+for(const [j,z] of tieZ.entries()){
+ if(P([0,0,z])[1]>966) continue;
+ const haze=clamp((z-3.7)/19,0,1), prominent=z<6.1;
+ const high=tintHex(['8b7c69','91846d','9d896e','877e70','93816b'][j%5],'baba9d',haze*.88);
+ const dark=tintHex(high,'545a52',prominent?.53:.28);
+ const end=1.15+((j%4)*.006-.01);
+ if(prominent){
+  lp('64675d',Math.min(23,60/z),[[-end-.033,-.017,z-.025,.63],[-.70,-.019,z-.032,.96],[.42,-.016,z-.023,1],[end+.033,-.017,z-.023,.47]],{clip:true,medium:'watercolor',stamp:35,mix:.14,opacity:.75});
+  zp(z,dark,[[-end,-.032],[end,-.032],[end,.021],[-end,.021]],{thick:12,angle:0});
+  b3(X(end,z,z+.228,-.028,.021),tintHex(high,'57584e',.39),{thick:14});
+ }
+ b3([[-end,.021,z],[end,.021,z],[end,.021,z+.23],[-end,.021,z+.23]],high,{angle:0,thick:27,opacity:.99});
+ if(prominent){
+  lp(tintHex(high,'d2bc98',.61),Math.min(5.7,11/z),[[-end+.04,.021,z+.019,.52],[-.62,.024,z+.023,.93],[.2,.023,z+.022,.49],[.61,.023,z+.021,.69],[end-.05,.023,z+.025,.37]],{opacity:.94,clip:true,taperIn:3,taperOut:8});
+  const seam=(-.44+(j%4)*.21),w=Math.min(5.8,10/z);
+  for(const [i,k] of [.063,.108,.184].entries()){
+   const a=seam-.53+i*.15,b=seam+.66-i*.16;
+   lp(tintHex(high,i%2?'d3ba95':'666154',.53),w*(i===1?.88:.70),[[a,.024,z+k,.19],[a+.21,.024,z+k+.011,.64],[a+.41,.024,z+k-.006,.55],[b,.024,z+k+.006,.20]],{opacity:.84,clip:true,medium:'dry',shape:'oval',aspect:.73,follow:true,taperIn:3,taperOut:13});
+  }
+ }
+ if(j<12)for(const x of [-.76,.76]){
+   const k=z+.113;
+   bp([[x-.119,z+.036],[x+.120,z+.036],[x+.126,z+.204],[x-.123,z+.204]],'5e5c53',.028,16);
+   zp(z+.033,'564c42',[[x-.118,.023],[x+.124,.023],[x+.113,.046],[x-.111,.046]],{thick:6});
+   lp('a48e71',Math.min(5.2,10/z),[[x-.114,.045,z+.046,.84],[x-.055,.046,z+.046,.40],[x+.098,.045,z+.045,.81]],{clip:true,opacity:.89});
+   for(const side of [-1,1]){
+    const a=x+side*.089,ww=Math.min(11.5,25/z);
+    lp('5f5349',ww,[[a,.054,k+.055,.53],[a+side*.014,.057,k+.017,1],[a+side*.007,.054,k-.026,.82],[a-side*.016,.051,k-.027,.44]],{opacity:.99,smooth:.36});
+    lp('a28364',ww*.48,[[a+side*.012,.058,k+.036,.68],[a+side*.015,.059,k+.008,.89],[a+side*.006,.063,k-.012,.53]],{opacity:.98});
+    lp('b8a283',ww*.51,[[a,.067,k+.024,.65],[a,.067,k+.029,.91]],{opacity:.92});
+   }
+ }
+}
+for(const x of [-.76,.76]){
+ const inner=-Math.sign(x);
+ edge('615c4f',28,x,.017,railNear,80,.95);
+ edge('554f48',25,x,.041,railNear,80,.99);
+ edge('886e57',14,x+inner*.015,.055,railNear,49,.86);
+ edge('6a7373',22,x,.080,railNear,80,.99);
+ edge('a9b2a5',12.5,x-.012,.102,railNear,80,.97);
+}

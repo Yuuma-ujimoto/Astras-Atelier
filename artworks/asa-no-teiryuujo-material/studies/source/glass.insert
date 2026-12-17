@@ -1,0 +1,29 @@
+  // Reflected shelter geometry, not arbitrary diagonals. Map the virtual image to the glass plane.
+  const paneX=SX-.025;
+  const reflect=([x,y,z0])=>{const scale=paneX/(paneX*2-x);return [eye+(y-eye)*scale,z0*scale]};
+  const glassZ=[z-.50,z-.236,z-.165,z+.17,z+.242,z+.49];
+  const glassY=[[lo+.129,lo+.54],[lo+.626,lo+1.047],[lo+1.132,H-.283]];
+  const clips=glassY.flatMap(([y0,y1])=>[0,2,4].map(k=>[y0,y1,glassZ[k],glassZ[k+1]]));
+  const glazed=(poly,c,op=.77)=>{
+   for(const [y0,y1,z0,z1] of clips){
+    let g=poly;
+    for(const [i,n,v] of [[0,y0,1],[0,y1,-1],[1,z0,1],[1,z1,-1]])g=clip(g,i,n,v);
+    if(g.length>2)wall(c,g,{angle:90,thick:12,opacity:op});
+   }
+  };
+  if(z<15){
+   const refRoof=[[-1.75,3.37,2.65],[-1.75,3.37,31.4],[-1.75,4.95,31.4],[-1.75,4.95,2.65]].map(reflect);
+   glazed(refRoof,'8f9f94',.68);
+   for(const Z0 of [11.4,15.27,19.14,23.01,26.88,30.75]){
+    const reflectPost=[[-2.34,.473,Z0-.135],[-2.34,.473,Z0+.135],[-2.34,3.12,Z0+.135],[-2.34,3.12,Z0-.135]].map(reflect);
+    glazed(reflectPost,'627c7a',.70);
+    const pZ=[[-2.34,.5,Z0-.16],[-2.34,.5,Z0-.105],[-2.34,3.09,Z0-.105],[-2.34,3.09,Z0-.16]].map(reflect);
+    glazed(pZ,'a2ab97',.48);
+   }
+   // Single reflected horizontal beam, then a restrained lower ground reflection.
+   glazed([[-1.76,3.03,2.65],[-1.76,3.03,31.4],[-1.76,3.16,31.4],[-1.76,3.16,2.65]].map(reflect),'4e696c',.69);
+   glazed([[lo+.12,z-.50],[lo+.12,z+.48],[lo+.28,z+.48],[lo+.34,z+.22],[lo+.31,z-.16],[lo+.24,z-.50]],'9b9e8c',.70);
+  }
+  // Thin inner rebate and a lower sill face. These contact edges keep the glass behind the timber.
+  ww('445f64',Math.max(1.25,px*.046),[[z-.49,lo+.105,.8],[z-.49,H-.275,.63]],{opacity:.91,stamp:9});
+  ww('9a9a88',Math.max(1.3,px*.052),[[z+.50,lo+.14,.60],[z+.50,H-.30,.83]],{opacity:.88,stamp:9});

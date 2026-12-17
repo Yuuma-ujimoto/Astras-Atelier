@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "defaultId": "ameagari-atelier",
+  "works": [
+    {
+      "id": "ameagari-atelier",
+      "cover": "review/final.png",
+      "title": "雨上がりの路地"
+    },
+    {
+      "id": "tsuki-wo-hodoku",
+      "cover": "review/final.png",
+      "title": "月をほどく"
+    },
+    {
+      "id": "shio-no-tenkyugi",
+      "cover": "review/final.png",
+      "media": [
+        "review/final.svg"
+      ],
+      "title": "潮の天球儀"
+    },
+    {
+      "id": "nemuri-no-ori",
+      "cover": "review/final.png",
+      "media": [
+        "review/final.svg"
+      ],
+      "title": "眠りの織り手"
+    },
+    {
+      "id": "nagi-no-ma",
+      "cover": "review/final.png",
+      "media": [
+        "review/final.svg"
+      ],
+      "title": "凪の間"
+    },
+    {
+      "id": "nagi-no-ura",
+      "title": "凪の裏側"
+    },
+    {
+      "id": "oto-ga-yamu-tokoro",
+      "cover": "review/oto-ga-yamu-tokoro.png",
+      "media": [
+        "review/final.svg"
+      ],
+      "title": "音がやむところ"
+    },
+    {
+      "id": "ha-no-naka-no-sora",
+      "cover": "review/ha-no-naka-no-sora.png",
+      "media": [
+        "review/final.svg"
+      ],
+      "title": "葉の中の空"
+    },
+    {
+      "id": "tsuki-no-mada-nai-niwa",
+      "title": "月のまだない庭"
+    },
+    {
+      "id": "ito-no-saki",
+      "cover": "media/ito-no-saki.png",
+      "title": "糸の先"
+    },
+    {
+      "id": "ame-no-fuchi",
+      "listed": false,
+      "title": "雨の縁"
+    },
+    {
+      "id": "shu-ga-koboreru",
+      "listed": false,
+      "cover": "review/shu-ga-koboreru.png",
+      "title": "朱がこぼれる"
+    },
+    {
+      "id": "shu-wo-hodoku",
+      "listed": false,
+      "cover": "review/shu-wo-hodoku.png",
+      "title": "朱をほどく"
+    }
+  ]
+}

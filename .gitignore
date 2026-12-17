@@ -1,0 +1,8 @@
+.local/
+.DS_Store
+node_modules/
+.env*
+# Obsolete shelf artifact from older copies; never used by the app.
+atelier/library.generated.js
+# Finder-only generated catalog mirror and one disposable wrapper per work.
+atelier/offline/

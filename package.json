@@ -1,0 +1,22 @@
+{
+  "name": "astra-works",
+  "private": true,
+  "scripts": {
+    "new": "node studio.mjs new",
+    "dev": "node studio.mjs dev",
+    "start": "node studio.mjs dev",
+    "llmops": "python3 works/llmops-eval/evaluate.py",
+    "test:llmops": "cd works/llmops-eval && python3 -m unittest discover -s tests -v",
+    "atelier": "node studio.mjs dev atelier",
+    "atelier:build": "node atelier/tools/catalog.cjs build",
+    "atelier:check": "node atelier/tools/catalog.cjs check",
+    "atelier:new": "node atelier/tools/catalog.cjs new",
+    "atelier:add": "node atelier/tools/catalog.cjs add",
+    "test:atelier": "node --test atelier/tools/engine.test.cjs atelier/tools/catalog.test.cjs atelier/tools/server.test.cjs atelier/tools/expressiveness.test.cjs",
+    "test:atelier:browser": "node atelier/tools/brush-browser.test.cjs",
+    "atelier:examples": "node atelier/expressiveness/draw-examples.cjs",
+    "atelier:compare-png": "node atelier/tools/render-expressiveness.cjs",
+    "test:atelier:v4": "node atelier/tools/expressiveness-browser.test.cjs",
+    "test:atelier:lazy": "node atelier/tools/lazy-browser.test.cjs"
+  }
+}

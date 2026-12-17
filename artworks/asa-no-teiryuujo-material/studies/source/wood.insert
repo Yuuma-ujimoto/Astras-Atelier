@@ -1,0 +1,20 @@
+const woodSt=(c,w,wp,opt={})=>lp(c,w,wp,{taperIn:1.5,taperOut:5,grain:.32,opacity:.88,...opt});
+for(const [i,Y] of [.971,1.107,1.241].entries()){
+ for(const [j,[z,len]] of [[4.67,.41],[5.19,.62],[6.16,.53],[6.86,.41]].entries()){
+  const y=Y+.038+i*.003-(j%2)*.008;
+  woodSt('8b634b',2.45,[[Xb-.178,y,z,.28],[Xb-.178,y+.005,z+len*.32,.83],[Xb-.178,y-.002,z+len*.66,.63],[Xb-.178,y+.004,z+len,.23]],{medium:'dry',shape:'oval',aspect:.61,follow:true});
+  if(j===i||j===1)woodSt('e0bc8c',1.8,[[Xb-.179,y+.018,z+.024,.27],[Xb-.179,y+.016,z+len*.48,.76],[Xb-.179,y+.018,z+len-.036,.17]]);
+ }
+ const z=5.18+i*.11,y=Y+.047;
+ woodSt('88624a',2.1,[[Xb-.180,y-.012,z-.070,.38],[Xb-.180,y+.004,z-.018,.82],[Xb-.180,y+.007,z+.027,.68],[Xb-.180,y-.006,z+.079,.41]],{smooth:.29});
+ for(const z of [4.84,7.21]){
+  woodSt('66574c',3.1,[[Xb-.177,Y+.041,z-.01,.81],[Xb-.177,Y+.041,z+.007,.95]],{taperIn:0,taperOut:0});
+  woodSt('ceb38e',1.7,[[Xb-.177,Y+.047,z+.002,.69],[Xb-.177,Y+.047,z+.015,.8]],{taperIn:0,taperOut:0});
+ }
+}
+for(const z of [4.82,7.23]){
+ // Seat on leg: a short occlusion under the lip, wear on the upper face, one head of a driven fixing.
+ woodSt('675745',3.7,[[Xb+.208,.728,z-.031,.38],[Xb+.215,.717,z+.016,.73],[Xb+.258,.712,z+.031,.68]],{smooth:0});
+ woodSt('ddb78c',2.3,[[Xb+.237,.782,z-.09,.32],[Xb+.235,.785,z+.05,.90],[Xb+.238,.786,z+.17,.45]],{smooth:0});
+ woodSt('65594b',3.1,[[Xb+.233,.800,z-.008,.79],[Xb+.235,.800,z+.011,.91]],{taperIn:0,taperOut:0});
+}

@@ -1,0 +1,11 @@
+  // Chipped brick lips and a shaded recess share the exact bed-joint coordinates.
+  if(z<8.8&&j<9){
+   const near=(8.8-z)/3.72,alpha=.38+near*.28;
+   if((j+k)%3!==1)ww('a47b5e',w*.74,[[z+.028,y-.006,.51],[z+.118,y-.010,.76],[z+.341,y-.010,.89],[z+.434,y-.005,.3]],{opacity:alpha,taperOut:1.6,smooth:0});
+   if((j+k)%3===0)ww('eed0a6',w*.77,[[z+.052,y+.015,.32],[z+.19,y+.017,.91],[z+.34,y+.014,.66],[z+.424,y+.017,.38]],{opacity:.71,taperIn:1.6,taperOut:3,smooth:0});
+   if((j*2+k)%5===0){
+    const y0=y+.051;
+    ww('a7846a',w*.65,[[z+.02,y0-.009,.55],[z+.084,y0,.84],[z+.136,y0+.026,.81]],{opacity:.76,smooth:0});
+    ww('ebcfaa',w*.54,[[z+.035,y0+.009,.61],[z+.084,y0+.017,.78],[z+.128,y0+.044,.49]],{opacity:.76,smooth:0});
+   }
+  }
